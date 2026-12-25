@@ -18,7 +18,7 @@ import Foundation
 /// ```
 public struct WikipediaUserAgent: Sendable, Hashable, CustomStringConvertible {
     /// The version of WikipediaKit added to every agent as a library token.
-    public static let libraryVersion = "1.0"
+    public static let libraryVersion = "1.1"
 
     /// Your app or tool, such as `MyReader`.
     public var appName: String
