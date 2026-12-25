@@ -81,7 +81,7 @@ struct SupportTests {
 
     @Test func userAgents() {
         let agent = WikipediaUserAgent(appName: "My Reader", version: "2.1", contact: "https://example.com/reader")
-        #expect(agent.value == "My-Reader/2.1 (https://example.com/reader) WikipediaKit/1.0")
+        #expect(agent.value == "My-Reader/2.1 (https://example.com/reader) WikipediaKit/1.1")
         #expect(agent.isValid)
         #expect(WikipediaUserAgent(appName: "Reader", version: "1", contact: "me@example.com").isValid)
         #expect(WikipediaUserAgent(appName: "", version: "1", contact: "me@example.com").problem != nil)

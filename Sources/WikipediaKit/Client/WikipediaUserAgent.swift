@@ -14,7 +14,7 @@ import Foundation
 ///     version: "2.1",
 ///     contact: "https://example.com/myreader; myreader@example.com"
 /// )
-/// agent.value   // "MyReader/2.1 (https://example.com/myreader; myreader@example.com) WikipediaKit/1.0"
+/// agent.value   // "MyReader/2.1 (https://example.com/myreader; myreader@example.com) WikipediaKit/1.1"
 /// ```
 public struct WikipediaUserAgent: Sendable, Hashable, CustomStringConvertible {
     /// The version of WikipediaKit added to every agent as a library token.
@@ -33,7 +33,7 @@ public struct WikipediaUserAgent: Sendable, Hashable, CustomStringConvertible {
         self.contact = contact.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// The header value: `AppName/version (contact) WikipediaKit/1.0`. Spaces in the app name
+    /// The header value: `AppName/version (contact) WikipediaKit/1.1`. Spaces in the app name
     /// become hyphens so the product token stays one word.
     public var value: String {
         let name = appName.replacingOccurrences(of: " ", with: "-")
