@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/WikipediaKit/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/WikipediaKit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iPadOS-17%2B-000000?logo=apple" alt="iPadOS 17+">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/Wikipedia-REST%20%2B%20Action%20API-3D7AF2?logo=wikipedia&logoColor=white" alt="Wikipedia REST and Action API">
@@ -58,7 +58,7 @@ Captured by CI from the example app, *Wiki Reader*, on an iPad simulator and on 
 - **On this day**: `onThisDay(_:month:day:)` for `all`, `selected`, `births`, `deaths`, `events` or `holidays`, with B.C. years as `356 BC`.
 - **Search**: `search(_:limit:offset:)` is the Action API's `list=search` with the total, a spelling suggestion, snippets (as HTML and plain text) and the next offset. `pageInfo(for:)` adds descriptions and thumbnails for up to 50 titles, following normalization and redirects; `searchArticles(_:limit:)` does both in one call.
 - **Any language**: `WikipediaLanguage` covers every edition by its code (`"de"`, `"ja"`, `"zh-yue"`, `"simple"`), with constants and autonyms for large ones. `client.language(.french)` returns a client for another edition; invalid codes are refused before anything is sent.
-- **A required User-Agent**: Wikimedia's [User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy) blocks generic clients. `WikipediaUserAgent` builds `MyReader/1.0 (https://example.com/myreader) WikipediaKit/1.0`; it is sent as `User-Agent` and `Api-User-Agent` with every API and image request, and an agent without a name, version or contact is refused before anything is sent.
+- **A required User-Agent**: Wikimedia's [User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy) blocks generic clients. `WikipediaUserAgent` builds `MyReader/1.0 (https://example.com/myreader) WikipediaKit/1.1`; it is sent as `User-Agent` and `Api-User-Agent` with every API and image request, and an agent without a name, version or contact is refused before anything is sent.
 - **Thumbnails at standard sizes**: `imageURL(width:)` and `WikimediaThumbnail` rewrite upload.wikimedia.org thumbnail URLs to the widths Wikimedia pre-renders (120, 250, 330, 500, 960, 1280, 1920…), never past the original's width. SVGs and videos come back as PNG or JPEG.
 - **Robust**: 429, 502, 503 and 504 answers, timeouts and lost connections are retried with backoff, honoring `Retry-After`. REST errors carry the API's problem details, Action API errors their code and info. Models decode leniently: a missing field or one bad element in a list doesn't fail the response.
 - **Optional SwiftUI**: the `WikipediaUI` library has `WikiRemoteImage` and `ArticleThumbnail` with a swappable loader (`.wikiImageLoader(.client(wikipedia))` sends your User-Agent with image requests), `ArticleRow` and `WikipediaAttribution`. The client works without it.
@@ -94,7 +94,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/WikipediaKit", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/WikipediaKit", from: "1.1.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -112,7 +112,7 @@ Wikimedia asks every client to say who it is and how to reach its author, and bl
 
 ```swift
 let agent = WikipediaUserAgent(appName: "MyReader", version: "2.1", contact: "myreader@example.com")
-agent.value      // "MyReader/2.1 (myreader@example.com) WikipediaKit/1.0"
+agent.value      // "MyReader/2.1 (myreader@example.com) WikipediaKit/1.1"
 agent.isValid    // true; agent.problem says what is missing otherwise
 
 let wikipedia = WikipediaClient(userAgent: agent)            // English Wikipedia
@@ -283,7 +283,7 @@ WikipediaKit is an unofficial client. It is not affiliated with or endorsed by t
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iPadOS 17+ or macOS 14+ (the client also runs on iOS 17+)
 
 ## Contributing
